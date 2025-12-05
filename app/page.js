@@ -1,5 +1,5 @@
-import ProductList from "./components/ProductList";  // Product list component
-import Carousel from "./components/Carousal";         // Ensure file name is EXACT match
+import ProductList from "./components/ProductList";
+import Carousel from "./components/Carousal";
 
 export const metadata = {
   title: "My Shop",
@@ -9,17 +9,16 @@ export const metadata = {
 
 export default async function Home() {
   try {
-    // Fetch with error handling
-    const res = await fetch("https://fakestoreapi.com/products", {
+    const res = await fetch("https://dummyjson.com/products", {
       cache: "no-store",
     });
 
-    // If API returns non-200, handle gracefully
     if (!res.ok) {
       throw new Error("Failed to fetch products");
     }
 
-    const products = await res.json();
+    const data = await res.json();
+    const products = data.products;
 
     return (
       <div style={{ padding: "2rem" }}>
@@ -33,7 +32,6 @@ export default async function Home() {
       </div>
     );
   } catch (error) {
-    // Prevent Vercel SSR crash
     return (
       <div
         style={{

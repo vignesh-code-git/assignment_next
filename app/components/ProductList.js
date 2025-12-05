@@ -1,47 +1,40 @@
-"use client";
-import { useDispatch } from "react-redux";
-import { addToCart } from "../redux/cartSlice";
-import Link from "next/link";
-import styles from "../module/ProductList.module.css";
+// components/ProductList.js
+"use client"; // Optional if using client-side features
+
+import React from "react";
 
 export default function ProductList({ products }) {
-  const dispatch = useDispatch();
+  if (!products || products.length === 0) {
+    return <p style={{ textAlign: "center" }}>No products available.</p>;
+  }
 
   return (
-    <div className={styles.wrapper}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+        gap: "1.5rem",
+        marginTop: "2rem",
+      }}
+    >
       {products.map((product) => (
-        <div key={product.id} className={styles.card}>
-          
-          {/* Product Image */}
-          <Link href={`/products/${product.id}`}>
-            <div className={styles.imgBox}>
-              <img src={product.image} alt={product.title} />
-            </div>
-          </Link>
-
-          {/* Product Info */}
-          <h3 className={styles.title}>{product.title}</h3>
-          <p className={styles.category}>{product.category}</p>
-
-          {/* Price */}
-          <p className={styles.price}>${product.price}</p>
-
-          {/* Small Button Row */}
-          <div className={styles.smallBtnRow}>
-            <button className={styles.smallBtn}>New</button>
-            <button className={styles.smallBtn}>S / M</button>
-            <button className={styles.smallBtn}>Size</button>
-          </div>
-
-          {/* Add To Cart */}
-         <button
-  onClick={() => dispatch(addToCart(product))}
-  className={styles.addBtn}
->
-  Add to cart
-</button>
-
-
+        <div
+          key={product.id}
+          style={{
+            border: "1px solid #ddd",
+            borderRadius: "8px",
+            padding: "1rem",
+            textAlign: "center",
+            boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
+          }}
+        >
+          <img
+            src={product.thumbnail || product.images?.[0]}
+            alt={product.title}
+            style={{ width: "100%", height: "150px", objectFit: "cover", borderRadius: "4px" }}
+          />
+          <h3 style={{ margin: "0.5rem 0" }}>{product.title}</h3>
+          <p style={{ fontWeight: "bold", color: "#333" }}>${product.price}</p>
         </div>
       ))}
     </div>
