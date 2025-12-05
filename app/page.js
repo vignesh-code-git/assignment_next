@@ -1,26 +1,51 @@
-import ProductList from './components/ProductList';                  // Import component to display list of products
-import Carousel from './components/Carousal';                        // Import homepage hero carousel/banner
+import ProductList from "./components/ProductList";  // Product list component
+import Carousel from "./components/Carousal";         // Ensure file name is EXACT match
 
-export const metadata = {                                            // Next.js metadata object for SEO
-  title: 'My Shop',                                                  // Browser tab title
-  description: 'Explore our featured products in My Shop',           // Meta description for search engines
-  icons: '/favicon.ico',                                             // Favicon path (must be inside /public)
+export const metadata = {
+  title: "My Shop",
+  description: "Explore our featured products in My Shop",
+  icons: "/favicon.ico",
 };
 
-export default async function Home() {                               // Home page is an async Server Component
-  const res = await fetch('https://fakestoreapi.com/products', {     // Fetch product data from external API
-    cache: 'no-store'                                                // Disable caching → always fetch fresh data
-  });
+export default async function Home() {
+  try {
+    // Fetch with error handling
+    const res = await fetch("https://fakestoreapi.com/products", {
+      cache: "no-store",
+    });
 
-  const products = await res.json();                                 // Convert response into usable JSON array
+    // If API returns non-200, handle gracefully
+    if (!res.ok) {
+      throw new Error("Failed to fetch products");
+    }
 
-  return (
-    <div style={{ padding: '2rem' }}>                                {/* Page container with padding */}
-      <Carousel />                                                   {/* Full-width image slider */}
-      
-      <h2 style={{ textAlign: "center" }}>Featured Products</h2>     {/* Section heading */}
+    const products = await res.json();
 
-      <ProductList products={products} />                            {/* Pass fetched products to ProductList component */}
-    </div>
-  );
+    return (
+      <div style={{ padding: "2rem" }}>
+        <Carousel />
+
+        <h2 style={{ textAlign: "center", marginTop: "2rem" }}>
+          Featured Products
+        </h2>
+
+        <ProductList products={products} />
+      </div>
+    );
+  } catch (error) {
+    // Prevent Vercel SSR crash
+    return (
+      <div
+        style={{
+          padding: "2rem",
+          textAlign: "center",
+          color: "red",
+          fontSize: "1.2rem",
+        }}
+      >
+        <h2>⚠️ Failed to load products</h2>
+        <p>Please try again later.</p>
+      </div>
+    );
+  }
 }
