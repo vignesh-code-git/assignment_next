@@ -1,40 +1,37 @@
-// components/ProductList.js
-"use client"; // Optional if using client-side features
-
-import React from "react";
+"use client";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../redux/cartSlice";
+import Link from "next/link";
+import styles from "../module/ProductList.module.css";
 
 export default function ProductList({ products }) {
-  if (!products || products.length === 0) {
-    return <p style={{ textAlign: "center" }}>No products available.</p>;
-  }
+  const dispatch = useDispatch();
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-        gap: "1.5rem",
-        marginTop: "2rem",
-      }}
-    >
+    <div className={styles.wrapper}>
       {products.map((product) => (
-        <div
-          key={product.id}
-          style={{
-            border: "1px solid #ddd",
-            borderRadius: "8px",
-            padding: "1rem",
-            textAlign: "center",
-            boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
-          }}
-        >
-          <img
-            src={product.thumbnail || product.images?.[0]}
-            alt={product.title}
-            style={{ width: "100%", height: "150px", objectFit: "cover", borderRadius: "4px" }}
-          />
-          <h3 style={{ margin: "0.5rem 0" }}>{product.title}</h3>
-          <p style={{ fontWeight: "bold", color: "#333" }}>${product.price}</p>
+        <div key={product.id} className={styles.card}>
+          <Link href={`/products/${product.id}`}>
+            <div className={styles.imgBox}>
+              <img src={product.thumbnail || product.images?.[0]} alt={product.title} />
+            </div>
+          </Link>
+          <h3 className={styles.title}>{product.title}</h3>
+          <p className={styles.category}>{product.category}</p>
+          <p className={styles.price}>${product.price}</p>
+
+          <div className={styles.smallBtnRow}>
+            <button className={styles.smallBtn}>New</button>
+            <button className={styles.smallBtn}>S / M</button>
+            <button className={styles.smallBtn}>Size</button>
+          </div>
+
+          <button
+            onClick={() => dispatch(addToCart(product))}
+            className={styles.addBtn}
+          >
+            Add to cart
+          </button>
         </div>
       ))}
     </div>

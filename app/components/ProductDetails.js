@@ -3,7 +3,6 @@ import { useDispatch } from "react-redux";
 import { addToCart } from "../redux/cartSlice";
 import styles from "../module/ProductDetails.module.css";
 
-
 export default function ProductDetails({ product }) {
   const dispatch = useDispatch();
 
@@ -13,7 +12,7 @@ export default function ProductDetails({ product }) {
       <div className={styles.left}>
         <div className={styles.mainImageWrapper}>
           <img
-            src={product.image}  // <-- Fixed src
+            src={product.images[0]}       // DummyJSON uses an array for images
             alt={product.title}
             className={styles.mainImage}
           />

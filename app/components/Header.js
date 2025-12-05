@@ -57,12 +57,13 @@ export default function Header() {
 
       {/* CENTER: Search Bar */}
       <form onSubmit={handleSearch} className={styles.search}>
-        <input
-          type="text"                                         // Search input
-          placeholder=" electronics | jewelery | men's clothing | women's clothing..." // Placeholder
-          value={search}                                      // Bind input value to state
-          onChange={(e) => setSearch(e.target.value)}         // Update state on typing
-        />
+       <input
+  type="text"
+  placeholder="smartphones | laptops | fragrances | skincare | groceries | home-decoration | furniture | tops | womens-dresses | womens-shoes | mens-shirts | mens-shoes | mens-watches | womens-watches | womens-bags | womens-jewellery | sunglasses | automotive | motorcycle | lighting..."
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+/>
+
         <button type="submit" className={styles.searchBtn}>  
           <img src="/search.png" alt="Search" height={20} /> 
         </button>
